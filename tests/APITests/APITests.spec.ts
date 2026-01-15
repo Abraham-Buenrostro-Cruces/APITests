@@ -1,7 +1,7 @@
 import {test, expect} from '@playwright/test'
 import { title } from 'node:process'
 
-const REPO = 'APITests'
+const REPO = 'NewAPITests'
 const USER = 'Abraham-Buenrostro-Cruces'
 
 test.beforeAll(async ({ request }) => {
@@ -31,7 +31,7 @@ test('Se puede crear un Issue en el repositorio de github', async ({ request }) 
     
     expect(newIssue.status()).toBe(201);
 
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    await new Promise(resolve => setTimeout(resolve, 5000));
     const issues = await request.get(`/repos/${USER}/${REPO}/issues`);
     expect(await issues.json()).toContainEqual(expect.objectContaining({
         title: '[Bug] reporte 1',
